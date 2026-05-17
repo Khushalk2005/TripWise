@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TripWise Premium UI - Fixed Background</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <style>
+    body {
+      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: -1;
+    }
+    .glass { 
+      background: rgba(255,255,255,0.15); 
+      backdrop-filter: blur(25px); 
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .neon { box-shadow: 0 0 30px rgba(102, 126, 234, 0.6); }
+    .shimmer { position: relative; overflow: hidden; }
+    .shimmer::before { 
+      content: ''; 
+      position: absolute; 
+      top: -2px; left: -100%; 
+      width: 100%; height: 100%; 
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent); 
+      animation: shimmer 1.5s infinite; 
+    }
+    @keyframes shimmer { 100% { left: 100%; } }
+    .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+  </style>
+</head>
+<body class="min-h-screen p-8 text-white font-sans relative overflow-x-hidden">
+  
+  <div id="particles-js" class="particles"></div>
+  
+  <button id="theme-toggle" class="fixed top-6 right-6 glass p-4 rounded-2xl neon text-xl hover:scale-125 transition-all duration-500 z-50 shadow-2xl">
+    <i class="fas fa-moon"></i>
+  </button>
+  
+  <div class="max-w-7xl mx-auto relative z-10">
+    <header class="text-center mb-20">
+      <h1 class="text-6xl md:text-7xl lg:text-8xl font-black bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent drop-shadow-4xl mb-6 animate-pulse">
+        Trip<span class="text-yellow-400 drop-shadow-lg">Wise</span>
+      </h1>
+      <p class="text-2xl md:text-3xl text-white/90 font-light tracking-wide drop-shadow-xl">
+        Ultimate Premium Trip & Expense Manager
+      </p>
+    </header>
+    
+    <main class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+      
+      <!-- Dashboard Overview -->
+      <section class="glass p-10 rounded-3xl neon hover:scale-[1.02] transition-all duration-700 group col-span-full lg:col-span-1">
+        <div class="shimmer rounded-2xl p-8 mb-8 bg-gradient-to-r from-indigo-500/30 to-purple-500/30 border border-white/20">
+          <h2 class="text-3xl font-bold text-white mb-4 flex items-center">
+            <i class="fas fa-chart-line mr-3 text-yellow-400"></i>Dashboard
+          </h2>
+          <div class="space-y-4">
+            <div class="flex justify-between">
+              <span class="text-lg opacity-90">Active Trips</span>
+              <span class="text-2xl font-black text-emerald-400">12</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-lg opacity-90">Total Budget</span>
+              <span class="text-2xl font-black text-blue-400">$8,450</span>
+            </div>
+          </div>
+        </div>
+        <button class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-4 rounded-2xl font-bold text-lg hover:from-indigo-600 hover:to-purple-700 transition-all duration-500 shadow-xl hover:shadow-2xl hover:-translate-y-1 group-hover:neon">
+          <i class="fas fa-eye mr-2"></i>View Analytics
+        </button>
+      </section>
+      
+      <!-- Create Trip - Main Feature -->
+      <section class="glass p-10 rounded-3xl neon hover:scale-[1.02] transition-all duration-700 col-span-full">
+        <h2 class="text-4xl font-bold text-white mb-10 flex items-center justify-center">
+          <i class="fas fa-plane-departure mr-4 text-5xl text-sky-400"></i>
+          Create New Trip
+        </h2>
+        <form class="space-y-6">
+          <div>
+            <label class="block text-xl font-semibold mb-3 text-white/95">🗺️ Destination</label>
+            <input type="text" id="destination" placeholder="Paris, Tokyo, New York..." 
+                   class="w-full p-6 text-xl bg-white/10 rounded-3xl border-2 border-white/20 text-white placeholder-white/60 focus:border-sky-400 focus:outline-none transition-all duration-500 hover:border-white/40">
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-lg font-semibold mb-3 text-white/95">📅 Days</label>
+              <input type="number" placeholder="7" min="1" class="w-full p-5 text-lg bg-white/10 rounded-2xl border border-white/20 text-white placeholder-white/60 focus:border-emerald-400">
+            </div>
+            <div>
+              <label class="block text-lg font-semibold mb-3 text-white/95">👥 People</label>
+              <input type="number" id="peopleCount" placeholder="4" min="1" class="w-full p-5 text-lg bg-white/10 rounded-2xl border border-white/20 text-white placeholder-white/60 focus:border-orange-400">
+            </div>
+          </div>
+          
+          <div id="memberList" class="space-y-4 mb-8"></div>
+          
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button type="button" onclick="addMember()" class="flex-1 bg-emerald-500/90 hover:bg-emerald-500 text-white py-5 rounded-3xl font-bold text-lg transition-all duration-500 hover:scale-105 hover:shadow-neon hover:shadow-2xl flex items-center justify-center">
+              <i class="fas fa-plus mr-2"></i>Add Member
+            </button>
+            <button type="button" onclick="calculatePreview()" class="flex-1 bg-purple-500/90 hover:bg-purple-500 text-white py-5 rounded-3xl font-bold text-lg transition-all duration-500 hover:scale-105 hover:shadow-neon hover:shadow-2xl flex items-center justify-center">
+              <i class="fas fa-calculator mr-2"></i>Preview Budget
+            </button>
+          </div>
+          
+          <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 text-white py-7 rounded-3xl font-black text-2xl shadow-2xl hover:shadow-3xl hover:scale-[1.02] transition-all duration-700 shimmer neon">
+            <i class="fas fa-rocket mr-3"></i>Launch Trip 🚀
+          </button>
+        </form>
+      </section>
+      
+      <!-- Balances & Expenses -->
+      <section class="glass p-10 rounded-3xl neon hover:scale-[1.02] transition-all duration-700">
+        <h2 class="text-3xl font-bold text-white mb-8 flex items-center">
+          <i class="fas fa-balance-scale mr-3 text-amber-400"></i>Smart Balances
+        </h2>
+        <div class="space-y-4 mb-8 max-h-64 overflow-y-auto">
+          <div class="flex justify-between items-center p-6 bg-white/10 rounded-2xl hover:bg-white/20 transition-all">
+            <span class="text-xl font-semibold text-white">🍽️ Dinner Eiffel</span>
+            <div class="text-right">
+              <span class="text-2xl font-black text-emerald-400">$89.50</span>
+              <small class="text-white/70 block">(You paid)</small>
+            </div>
+          </div>
+          <div class="flex justify-between items-center p-6 bg-white/10 rounded-2xl hover:bg-white/20 transition-all">
+            <span class="text-xl font-semibold text-white">🏨 Hotel 3 Nights</span>
+            <div class="text-right">
+              <span class="text-2xl font-black text-rose-400">-$154.25</span>
+              <small class="text-white/70 block">(Sarah owes you)</small>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-6 p-6 bg-white/5 rounded-2xl">
+          <div class="text-center">
+            <div class="text-3xl font-black text-emerald-400">$2,847</div>
+            <div class="text-lg opacity-80 mt-1">Total Spent</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-black text-sky-400">$712/person</div>
+            <div class="text-lg opacity-80 mt-1">Fair Share</div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Quick Itinerary -->
+      <section class="glass p-10 rounded-3xl neon hover:scale-[1.02] transition-all duration-700 col-span-full lg:col-span-2">
+        <h2 class="text-3xl font-bold text-white mb-8 flex items-center">
+          <i class="fas fa-map mr-3 text-indigo-400"></i>Day 1 Itinerary
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center p-6 bg-white/10 hover:bg-white/20 rounded-2xl transition-all group">
+              <div class="w-12 h-12 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center text-2xl font-bold mr-4 shadow-lg">9AM</div>
+              <div>
+                <h4 class="font-bold text-xl text-white">🗼 Eiffel Tower</h4>
+                <p class="text-white/80">Sunrise photo session</p>
+              </div>
+            </div>
+            <div class="flex items-center p-6 bg-white/10 hover:bg-white/20 rounded-2xl transition-all group">
+              <div class="w-12 h-12 bg-gradient-to-r from-emerald-400 to-teal-500 rounded-2xl flex items-center justify-center text-2xl font-bold mr-4 shadow-lg">1PM</div>
+              <div>
+                <h4 class="font-bold text-xl text-white">🎨 Louvre Museum</h4>
+                <p class="text-white/80">Mona Lisa & masterpieces</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <textarea placeholder="Add Day 2 activities..." rows="8" class="w-full p-6 bg-white/10 rounded-3xl border-2 border-white/20 text-white text-lg resize-none focus:border-sky-400 focus:outline-none transition-all"></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Particles with reduced opacity for image background
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 60 },
+        color: { value: ['#ffffff', '#e2e8f0', '#f8fafc'] },
+        shape: { type: 'circle' },
+        opacity: { value: 0.2, random: true },
+        size: { value: 4, random: true },
+        line_linked: { enable: true, color: '#ffffff', opacity: 0.1 },
+        move: { speed: 1, random: true }
+      },
+      interactivity: {
+        events: { 
+          onhover: { enable: true, mode: 'repulse' },
+          onclick: { enable: true, mode: 'push' }
+        }
+      }
+    });
+
+    // Enhanced theme toggle
+    const toggle = document.getElementById('theme-toggle');
+    toggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      toggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+
+    // Smooth member addition with stagger
+    let memberCount = 0;
+    function addMember() {
+      memberCount++;
+      const list = document.getElementById('memberList');
+      const div = document.createElement('div');
+      div.style.opacity = '0';
+      div.style.transform = 'translateY(20px)';
+      div.className = 'flex gap-4 items-center p-4 bg-white/5 rounded-2xl border border-white/20 transition-all duration-700 backdrop-blur-sm';
+      div.innerHTML = `
+        <input type="text" placeholder="Member ${memberCount} name" class="flex-1 p-4 bg-transparent border-none text-lg text-white placeholder-white/70 outline-none focus:ring-2 focus:ring-sky-400 rounded-xl">
+        <button type="button" onclick="this.parentElement.remove(); updatePeopleCount(); memberCount--;" class="p-3 bg-rose-500/90 hover:bg-rose-500 text-white rounded-2xl font-bold transition-all duration-300 hover:scale-110 hover:shadow-neon w-12 h-12 flex items-center justify-center shadow-lg">
+          <i class="fas fa-times"></i>
+        </button>
+      `;
+      list.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '1';
+        div.style.transform = 'translateY(0)';
+      }, 100);
+      updatePeopleCount();
+    }
+
+    function updatePeopleCount() {
+      const inputs = document.querySelectorAll('#memberList input');
+      const count = inputs.length;
+      const peopleInput = document.getElementById('peopleCount');
+      if (peopleInput) peopleInput.value = count;
+    }
+
+    function calculatePreview() {
+      const destination = document.getElementById('destination').value || 'Destination';
+      const people = parseInt(document.getElementById('peopleCount')?.value) || 1;
+      const days = parseInt(document.querySelector('input[placeholder="Days"]')?.value) || 7;
+      
+      const estimatedBudget = people * days * 150;
+      alert(`✈️ TRIP PREVIEW\n\n📍 ${destination}\n👥 ${people} people\n📅 ${days} days\n\n💰 Estimated: $${estimatedBudget.toLocaleString()}\n💳 Per person: $${(estimatedBudget/people).toLocaleString()}`);
+    }
+
+    // Add first member
+    addMember();
+
+    // Enhanced interactions
+    document.querySelectorAll('button, input').forEach(el => {
+      el.addEventListener('mouseenter', () => el.classList.add('shimmer'));
+      el.addEventListener('mouseleave', () => el.classList.remove('shimmer'));
+    });
+
+    // Scroll-triggered animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fadeInUp');
+        }
+      });
+    });
+    
+    document.querySelectorAll('.glass').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+
